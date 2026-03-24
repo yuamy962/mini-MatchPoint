@@ -1,0 +1,100 @@
+/* pages/auth/auth.wxss */
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.auth-content {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 80rpx 60rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto 40rpx;
+  border-radius: 50%;
+}
+
+.auth-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.auth-desc {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 80rpx;
+}
+
+.auth-tips {
+  margin-bottom: 80rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.tip-icon {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  background: #667eea;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.auth-button {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+  border: none;
+  margin-bottom: 40rpx;
+}
+
+.auth-button::after {
+  border: none;
+}
+
+.auth-error {
+  font-size: 28rpx;
+  color: #ff4444;
+  padding: 40rpx 0;
+}
+
+.auth-agreement {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.6;
+}
+
+.auth-agreement .link {
+  color: #667eea;
+}

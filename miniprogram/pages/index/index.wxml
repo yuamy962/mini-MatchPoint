@@ -1,0 +1,101 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item">
+      <text class="filter-label">时间</text>
+      <picker mode="selector" range="{{timeOptions}}" range-key="label" value="{{timeFilter}}" bindchange="onTimeFilterChange">
+        <view class="filter-value">
+          {{timeOptions[timeFilter == 'all' ? 0 : timeFilter == 'today' ? 1 : 2].label}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="filter-divider"></view>
+    
+    <view class="filter-item">
+      <text class="filter-label">水平</text>
+      <picker mode="selector" range="{{levelOptions}}" range-key="label" value="{{levelFilter}}" bindchange="onLevelFilterChange">
+        <view class="filter-value">
+          {{levelOptions[levelFilter == 'all' ? 0 : levelFilter == 'beginner' ? 1 : levelFilter == 'intermediate' ? 2 : 3].label}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <scroll-view class="activity-list" scroll-y enable-back-to-top>
+    <view wx:if="{{activities.length > 0}}">
+      <view 
+        class="activity-card" 
+        wx:for="{{activities}}" 
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onActivityTap"
+      >
+        <!-- 活动时间 -->
+        <view class="card-header">
+          <view class="time-badge">
+            <text class="time-icon">🕐</text>
+            <text class="time-text">{{item.timeText}}</text>
+          </view>
+          <view class="status-badge status-{{item.status}}">
+            {{item.statusText}}
+          </view>
+        </view>
+
+        <!-- 活动地点 -->
+        <view class="card-location">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.location.name}}</text>
+        </view>
+
+        <!-- 活动信息 -->
+        <view class="card-info">
+          <view class="info-item">
+            <text class="info-label">费用</text>
+            <text class="info-value">{{item.feeTypeText}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">人数</text>
+            <text class="info-value">{{item.participantsText}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">水平</text>
+            <text class="info-value level-{{item.levelRequirement}}">{{item.levelText}}</text>
+          </view>
+        </view>
+
+        <!-- 发布者信息 -->
+        <view class="card-footer">
+          <image class="creator-avatar" src="{{item.creatorInfo.avatarUrl}}" mode="aspectFill"></image>
+          <text class="creator-name">{{item.creatorInfo.nickName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && activities.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/icons/business.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无活动</text>
+      <text class="empty-tip">快来发布第一个活动吧！</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-state">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view wx:if="{{!hasMore && activities.length > 0}}" class="no-more">
+      <text class="no-more-text">没有更多了</text>
+    </view>
+  </scroll-view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-button" bindtap="onPublishTap">
+    <text class="publish-icon">+</text>
+  </view>
+</view>
