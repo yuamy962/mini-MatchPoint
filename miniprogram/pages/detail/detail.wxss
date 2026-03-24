@@ -1,0 +1,284 @@
+/* pages/detail/detail.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.detail {
+  padding: 32rpx;
+}
+
+/* 活动头部 */
+.detail-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-info {
+  display: flex;
+  align-items: center;
+}
+
+.time-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.time-text {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.status-active {
+  background: #ffffff;
+  color: #4caf50;
+}
+
+.status-full {
+  background: #ffffff;
+  color: #ff9800;
+}
+
+.status-expired {
+  background: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* 详情区块 */
+.detail-section {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+/* 地点信息 */
+.location-info {
+  display: flex;
+  align-items: center;
+}
+
+.location-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.location-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.location-name {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.location-address {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.5;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #999999;
+  margin-left: 16rpx;
+}
+
+/* 信息列表 */
+.info-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.info-item {
+  flex: 0 0 calc(50% - 12rpx);
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item.full {
+  flex: 0 0 100%;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 发布者信息 */
+.creator-info {
+  display: flex;
+  align-items: center;
+}
+
+.creator-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.creator-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 参与者列表 */
+.participants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.participant-item {
+  flex: 0 0 calc(25% - 18rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.participant-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-bottom: 8rpx;
+}
+
+.participant-name {
+  font-size: 22rpx;
+  color: #666666;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty-participants {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 联系方式 */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.contact-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.contact-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  margin: 0 16rpx;
+}
+
+.contact-tip {
+  font-size: 24rpx;
+  color: #667eea;
+}
+
+/* 底部按钮 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #ffffff;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.08);
+  z-index: 999;
+}
+
+.action-btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.join-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.joined-btn {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.manage-btn {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.disabled-btn {
+  background: #f5f5f5;
+  color: #999999;
+}

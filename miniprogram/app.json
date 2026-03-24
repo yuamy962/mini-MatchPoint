@@ -3,6 +3,7 @@
     "pages/index/index",
     "pages/auth/auth",
     "pages/publish/publish",
+    "pages/detail/detail",
     "pages/example/index"
   ],
   "window": {

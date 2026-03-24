@@ -1,0 +1,110 @@
+<!--pages/detail/detail.wxml-->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="detail">
+    <!-- 活动头部 -->
+    <view class="detail-header">
+      <view class="time-info">
+        <text class="time-icon">🕐</text>
+        <text class="time-text">{{activity.timeText}}</text>
+      </view>
+      <view class="status-badge status-{{activity.status}}">
+        {{activity.statusText}}
+      </view>
+    </view>
+
+    <!-- 活动地点 -->
+    <view class="detail-section" bindtap="onLocationTap">
+      <view class="section-title">活动地点</view>
+      <view class="location-info">
+        <text class="location-icon">📍</text>
+        <view class="location-detail">
+          <text class="location-name">{{activity.location.name}}</text>
+          <text class="location-address">{{activity.location.address}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 活动信息 -->
+    <view class="detail-section">
+      <view class="section-title">活动信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">费用</text>
+          <text class="info-value">{{activity.feeTypeText}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">人数</text>
+          <text class="info-value">{{activity.participantsText}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">水平</text>
+          <text class="info-value">{{activity.levelText}}</text>
+        </view>
+        <view wx:if="{{activity.remark}}" class="info-item full">
+          <text class="info-label">备注</text>
+          <text class="info-value">{{activity.remark}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发布者 -->
+    <view class="detail-section">
+      <view class="section-title">发布者</view>
+      <view class="creator-info">
+        <image class="creator-avatar" src="{{activity.creatorInfo.avatarUrl}}" mode="aspectFill"></image>
+        <text class="creator-name">{{activity.creatorInfo.nickName}}</text>
+      </view>
+    </view>
+
+    <!-- 参与者 -->
+    <view class="detail-section">
+      <view class="section-title">参与者 ({{activity.participants.length}})</view>
+      <view wx:if="{{activity.participants.length > 0}}" class="participants-list">
+        <view class="participant-item" wx:for="{{activity.participants}}" wx:key="openid">
+          <image class="participant-avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <text class="participant-name">{{item.nickName}}</text>
+        </view>
+      </view>
+      <view wx:else class="empty-participants">
+        <text>暂无参与者</text>
+      </view>
+    </view>
+
+    <!-- 联系方式（已报名才显示） -->
+    <view wx:if="{{hasJoined || isCreator}}" class="detail-section">
+      <view class="section-title">联系方式</view>
+      <view class="contact-list">
+        <view wx:if="{{activity.contactInfo.wechatId}}" class="contact-item" bindtap="onCopyWechatId">
+          <text class="contact-label">微信号</text>
+          <text class="contact-value">{{activity.contactInfo.wechatId}}</text>
+          <text class="contact-tip">点击复制</text>
+        </view>
+        <view wx:if="{{activity.contactInfo.qrCodeUrl}}" class="contact-item" bindtap="onPreviewQRCode">
+          <text class="contact-label">群二维码</text>
+          <text class="contact-tip">点击查看</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="action-bar">
+      <button wx:if="{{isCreator}}" class="action-btn manage-btn" bindtap="onManageActivity">
+        管理活动
+      </button>
+      <button wx:elif="{{hasJoined}}" class="action-btn joined-btn" disabled>
+        已报名
+      </button>
+      <button wx:elif="{{activity.status === 'active'}}" class="action-btn join-btn" bindtap="onJoinActivity">
+        立即报名
+      </button>
+      <button wx:else class="action-btn disabled-btn" disabled>
+        {{activity.statusText}}
+      </button>
+    </view>
+  </view>
+</view>
